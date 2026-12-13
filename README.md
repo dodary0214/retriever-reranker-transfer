@@ -39,8 +39,10 @@ analysis/
   analyze.py                  main analysis: tables, figure values, consistency checks, RESULTS.md
   query_agreement/            15 four-reranker sets and k groups; matched set swaps; within-type Spearman
   pair_reversals/             same-input rerun window diagnostic
-  evaluation_transfer/        raw nDCG@10 behind the oracle gain retention
+  evaluation_transfer/        raw nDCG@10 behind the oracle gain retention; reused, label-free and trained
+                              reference selectors on the gain-retention scale (selector_baselines.py)
   robustness/                 robustness by k group, Qwen3-Reranker-4B rows, judged-grade-0 flips
+paper_figures/                manuscript Figs. 2-4 and 6 (bundled Liberation Sans, SIL OFL)
 scripts/
   run_analysis.sh             CPU analysis from stored outputs, in order
   compare_outputs.py          compares outputs with results/summary
@@ -53,7 +55,7 @@ docs/                         reproduction steps, environment, data sources, dat
 
 ## Requirements
 
-- Python 3.12. CPU analysis: packages in `requirements.txt` (numpy, pandas, scipy, pyarrow, ir_measures).
+- Python 3.12. CPU analysis: packages in `requirements.txt` (numpy, pandas, scipy, pyarrow, ir_measures, scikit-learn, matplotlib).
 - Retrieval and pointwise reranking: the same environment plus Java 21 for Pyserini and a CUDA GPU.
 - Listwise reranking: a separate environment from `requirements-llm.txt` (vLLM 0.26.0, rank_llm 0.26.0) and a GPU with
   about 24 GB free for a 7B model.

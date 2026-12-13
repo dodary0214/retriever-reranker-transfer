@@ -35,4 +35,9 @@ step ksets_selection_ndcg analysis/evaluation_transfer/ksets_selection_ndcg.py
 step appendixB_extra analysis/robustness/appendixB_extra.py
 step diag_rerun_windows analysis/pair_reversals/diag_rerun_windows.py
 step matched_swap analysis/query_agreement/matched_swap.py
+step selector_baselines analysis/evaluation_transfer/selector_baselines.py
+
+# Manuscript figures (Figs. 2-4 and 6) from this run's outputs
+export PAPER_FIG_SRC=${PAPER_FIG_SRC:-$RRT_OUT}
+for f in make_fig2 make_fig3 make_fig4 make_figB1; do step "paper_$f" paper_figures/$f.py; done
 echo "$(date '+%F %T') ANALYSIS_DONE"
