@@ -42,6 +42,8 @@ python scripts/compare_outputs.py       # compares $RRT_OUT with results/summary
 | Judged-grade-0 flips, extra κ rows | `analysis/robustness/appendixB_extra.py` | `derived/appendixB_extra_*.csv` |
 | Rerun window diagnostic | `analysis/pair_reversals/diag_rerun_windows.py` | `derived/diag_rerun_windows.csv` |
 | Matched set swaps (one pointwise reranker replaced by a listwise one; own and common untied units) | `analysis/query_agreement/matched_swap.py` | `derived/matched_swap_*.csv` |
+| Reference selectors on the gain-retention scale (reused best single, label-free, cross-validated trained) | `analysis/evaluation_transfer/selector_baselines.py` | `derived/selector_baselines_*.csv` |
+| Manuscript Figs. 2-4 and 6 (Fig. 6: C1 reversals by base-call correctness) | `paper_figures/make_fig{2,3,4,B1}.py` | `paper_figures/*.pdf` |
 
 The scripts under `analysis/*/` execute the definitions of `analysis/analyze.py` up to a marked line (data loading,
 metrics, bootstrap helpers) and then compute their own quantities, so `analysis/analyze.py` must not be moved.
