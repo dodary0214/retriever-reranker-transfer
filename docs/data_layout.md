@@ -42,7 +42,7 @@ execution record in `listwise_f/orchestrate.log` and `listwise_f/n_recompute_v8.
 | `common/{qrels,queries,runs,docs,emb}/` | `experiments/controlled_context/data/0*.py` | the same benchmark preparation, run separately for Experiment 2 |
 | `controlled/pairs.tsv` | `build_pairs.py` | 776 target pairs (97 queries x 8) |
 | `controlled/base_sets.json`, `controlled/pools/` | `build_pairs.py` | base 20-document sets and replacement pools |
-| `controlled/conditions.jsonl` | `build_conditions.py` | 19,400 calls: base, R, C0–C5 (C5 with five permutations) |
+| `controlled/conditions.jsonl` | `build_conditions.py` | 24,056 calls: base, R, C0–C5 (C5 with five permutations; the analysis uses the first three) |
 | `controlled/rank_out.jsonl` | `run_listwise.py --model zephyr` | RankZephyr-7B outputs |
 | `controlled/models/rank_out_first.jsonl` | `run_listwise.py --model first` | FIRST-7B outputs |
 | `controlled/ce_out.jsonl` | `run_ce.py` | bge-reranker-v2-m3 control scores |

@@ -24,6 +24,7 @@ step exp2_zephyr experiments/controlled_context/analyze.py --rank "$CTRL/rank_ou
 step exp2_first experiments/controlled_context/analyze.py --rank "$CTRL/models/rank_out_first.jsonl" \
   --outdir "$RRT_CONTROLLED_RESULTS" --tag first --model-name FIRST --c5-perms 3
 step exp2_compare experiments/controlled_context/compare_models.py "$RRT_CONTROLLED_RESULTS"
+step exp2_c5_check experiments/controlled_context/c5_aggregation_check.py --outdir "$RRT_CONTROLLED_RESULTS"
 
 # Experiment 1: main tables and figure values, then the analyses over all 15 four-reranker sets
 step analyze analysis/analyze.py

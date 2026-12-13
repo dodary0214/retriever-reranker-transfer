@@ -18,13 +18,17 @@ the numerator of the gain retention replaces the transferred oracle choice r*_X(
                            target retriever, trained under the target retriever on the other four of five query folds
   trained_on_source        the same model trained under the source retriever on the same folds, applied to the
                            target retriever's features of the held-out queries
+  crossfit_best_single     the best single model of each dataset by mean nDCG@10 on the training queries of the
+                           same folds under the target retriever, applied to the held-out queries (held-out
+                           counterpart of the all-query reference b_Y)
 Trained-selector features use only the outputs of the set's four models; percentile features are computed over
 the unlabeled outputs of all evaluation queries of a dataset, held-out folds included. Denominator and reference model b_Y are unchanged. Bootstrap intervals resample queries (BW); trained-selector
 predictions are fixed within the bootstrap. Ties in argmax go to the first model in ALL6 order.
 
 Writes $RRT_OUT/derived/selector_baselines_sets.csv (per set and selector) and
-$RRT_OUT/derived/selector_baselines_groups.csv (k-group means with 95% intervals, plus source_minus_target rows:
-trained_on_source minus trained_on_target_cv).
+$RRT_OUT/derived/selector_baselines_groups.csv (k-group means with 95% intervals, plus paired rows source_minus_target:
+trained_on_source minus trained_on_target_cv, and target_minus_crossfit: trained_on_target_cv minus
+crossfit_best_single).
 """
 import itertools
 import os
@@ -201,6 +205,20 @@ def by_pred(name, c, r):
     return np.column_stack([PRED[(name, r, m)] for m in c]).argmax(1)
 
 
+CF = {}
+
+
+def crossfit_best_single(XX, b):
+    """per query: best single model of its dataset under b, selected on the training queries of its fold"""
+    if b not in CF:
+        s = np.zeros(n, dtype=int)
+        for tr, te in folds:
+            for d in dict.fromkeys(ds):
+                s[te[ds[te] == d]] = int(np.argmax(XX[b][tr[ds[tr] == d]].mean(0)))
+        CF[b] = s
+    return CF[b]
+
+
 def by_trained(a, b, c):
     return TP[('+'.join(NAME[x] for x in c), a, b)].argmax(1)
 
@@ -217,6 +235,8 @@ for c in COMBOS:
         sel['gap'] = lambda XX, BS, STAR, a, b: by_pred('gap', c, b)
     sel['trained_on_target_cv'] = lambda XX, BS, STAR, a, b: by_trained(b, b, c)
     sel['trained_on_source'] = lambda XX, BS, STAR, a, b: by_trained(a, b, c)
+    CF.clear()
+    sel['crossfit_best_single'] = lambda XX, BS, STAR, a, b: crossfit_best_single(XX, b)
     for sname, f in sel.items():
         v, bt, acc, mn = gain(c, f)
         rows.append(dict(set=nm, k=k, selector=sname, G=v, acc=acc, mean_ndcg=mn))
@@ -240,6 +260,13 @@ for k in (0, 1, 2):
     diff = (S[(S.k == k) & (S.selector == 'trained_on_source')].G.mean()
             - S[(S.k == k) & (S.selector == 'trained_on_target_cv')].G.mean())
     grp.append(dict(k=k, selector='source_minus_target', n_sets=len(mem), G=diff, lo=lo, hi=hi, acc=np.nan,
+                    mean_ndcg=np.nan))
+    b = np.nanmean(np.vstack([BOOT[(nm, 'trained_on_target_cv')] - BOOT[(nm, 'crossfit_best_single')]
+                              for nm in mem]), 0)
+    lo, hi = ci(b)
+    diff = (S[(S.k == k) & (S.selector == 'trained_on_target_cv')].G.mean()
+            - S[(S.k == k) & (S.selector == 'crossfit_best_single')].G.mean())
+    grp.append(dict(k=k, selector='target_minus_crossfit', n_sets=len(mem), G=diff, lo=lo, hi=hi, acc=np.nan,
                     mean_ndcg=np.nan))
 G = pd.DataFrame(grp).sort_values(['k', 'selector']).reset_index(drop=True)
 G.to_csv(f'{OUT}/selector_baselines_groups.csv', index=False)

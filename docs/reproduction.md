@@ -32,6 +32,7 @@ python scripts/compare_outputs.py       # compares $RRT_OUT with results/summary
 | Step | Script | Output (`$RRT_OUT/...`) |
 |---|---|---|
 | Experiment 2 per model | `experiments/controlled_context/analyze.py --c5-perms 3` | `controlled_context/table*_<model>.csv`, `per_unit_<model>.parquet` |
+| Experiment 2: C5 excess over C0, mean-rank versus per-call aggregation, three or five permutations | `experiments/controlled_context/c5_aggregation_check.py` | `controlled_context/c5_aggregation_check.csv` |
 | Experiment 2 comparison | `experiments/controlled_context/compare_models.py` | `controlled_context/m1_reversal_by_model.csv`, ... |
 | Main analysis | `analysis/analyze.py` | `tables/`, `figures/*_values.csv`, `RESULTS.md` |
 | Qwen3-Reranker-4B rows | `analysis/robustness/appendix_qwen.py` | `derived/qwen_*.csv` |
@@ -42,7 +43,7 @@ python scripts/compare_outputs.py       # compares $RRT_OUT with results/summary
 | Judged-grade-0 flips, extra κ rows | `analysis/robustness/appendixB_extra.py` | `derived/appendixB_extra_*.csv` |
 | Rerun window diagnostic | `analysis/pair_reversals/diag_rerun_windows.py` | `derived/diag_rerun_windows.csv` |
 | Matched set swaps (one pointwise reranker replaced by a listwise one; own and common untied units) | `analysis/query_agreement/matched_swap.py` | `derived/matched_swap_*.csv` |
-| Reference selectors on the gain-retention scale (reused best single, label-free, cross-validated trained) | `analysis/evaluation_transfer/selector_baselines.py` | `derived/selector_baselines_*.csv` |
+| Reference selectors on the gain-retention scale (reused best single, label-free, cross-validated trained, best single selected on training folds) | `analysis/evaluation_transfer/selector_baselines.py` | `derived/selector_baselines_*.csv` |
 | Manuscript Figs. 2-4 and 6 (Fig. 6: C1 reversals by base-call correctness) | `paper_figures/make_fig{2,3,4,B1}.py` | `paper_figures/*.pdf` |
 
 The scripts under `analysis/*/` execute the definitions of `analysis/analyze.py` up to a marked line (data loading,
